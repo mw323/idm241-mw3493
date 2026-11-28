@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Build</title>
+    <link rel="stylesheet" href="finalbuild.css">
+</head>
+<body>
+    <section class="translator">
+        <div class="language-bar">
+            <div class="source-languages">
+                <button class="language">Detect language</button>
+                <button class="language active" id="chinese">Chinese (Simplified)</button>
+                <button class="language" id="english-left">English</button>
+                <button class="language">Spanish</button>
+                <button class="dropdown-button">
+                    <svg 
+                        width="18" 
+                        height="18" 
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 9l6 6 6-6"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+
+        <button class="swap-button" id="swap-button">
+            <svg
+                class="swap-icon"
+                width="24"
+                height="19"
+                viewBox="0 0 24 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+                <path
+                    d="M5.5645 18.0575L0 12.4956L5.5645 6.93237L6.479 7.85333L2.48129 11.8497H12.0228V13.1414H2.48L6.47771 17.1378L5.5645 18.0575ZM17.6855 11.1277L16.7723 10.2067L20.7687 6.21033H11.2272V4.91867H20.7687L16.7723 0.92225L17.6855 0L23.25 5.5645L17.6855 11.1277Z"
+                    fill="currentColor"
+                />
+            </svg>
+
+            <span class="swap-label">
+                Swap languages
+            </span>
+        </button>
+
+        <div class="target-languages">
+            <button class="language active" id="english-right">English</button>
+            <button class="language" id="chinese-right">Chinese (Simplified)</button>
+            <button class="language">Spanish</button>
+            <button class="dropdown-button" aria-label="More languages">
+                <svg 
+                    width="18" 
+                    height="18" 
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M6 9l6 6 6-6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="translation-area">
+        <div class="translation-box source-box">
+          <div class="text-wrapper">
+            <h1 id="source-text"><span>你</span><span>好</span><span>吗？</span></h1>
+          </div>
+        </div>
+
+        <div class="translation-box target-box">
+          <div class="text-wrapper">
+            <h1 id="target-text">
+                <span>Hello,</span>
+                <span>how</span>
+                <span>are</span>
+                <span>you?</span>
+            </h1>
+          </div>
+
+            <button class="listen-btn" id="listen-button" aria-label="Listen to translation">
+                <svg class="speaker-icon"
+                    width="26"
+                    height="26"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M16.5 12C16.5 10.23 15.48 8.70998 14 7.96998V16.02C15.48 15.29 16.5 13.77 16.5 12ZM14 3.22998V5.28998C16.89 6.14998 19 8.82998 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.71998 18.01 4.13998 14 3.22998Z"
+                        fill="#5F6368"
+                    />
+
+                    <mask id="stroke0_214_6" fill="white">
+                        <path d="M3 9V15H7L12 20V4L7 9H3Z"/>
+                    </mask>
+
+                    <path
+                        d="M3 9V15H7L12 20V4L7 9H3Z"
+                        stroke-width="4"
+                        stroke="#5F6368"
+                        mask="url(#stroke0_214_6)"
+                    />
+                </svg>
+
+                <span class="audio-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+
+                <span class="listen-label">
+                    Listen
+                </span>
+            </button>
+
+            <div class="share-container">
+            <button class="share-option email-option" id="email-button">
+                <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="14"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M4 7L12 13L20 7"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <span class="share-option-label">
+                    Email
+                </span>
+            </button>
+
+            <button class="share-option x-option">
+            <svg 
+                width="16" 
+                height="16" 
+                viewBox="0 0 16 16" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+            >
+                <g clip-path="url(#clip0_305_17)">
+                    <path 
+                        d="M12.6 0.75H15.054L9.694 6.892L16 15.25H11.063L7.196 10.18L2.771 15.25H0.316L6.049 8.68L0 0.75H5.063L8.558 5.383L12.6 0.75ZM11.74 13.778H13.1L4.323 2.145H2.865L11.74 13.778Z" 
+                        fill="currentColor"
+                    />
+                </g>
+
+                <defs>
+                    <clipPath id="clip0_305_17">
+                        <rect width="16" height="16" fill="white"/>
+                    </clipPath>
+                </defs>
+            </svg>
+
+                <span class="share-option-label">
+                    X
+                </span>
+            </button>
+
+            <button class="share-btn" id="share-button">
+                <svg
+                    class="share-icon"
+                    width="25"
+                    height="25"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <circle
+                        cx="18"
+                        cy="5"
+                        r="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <circle
+                        cx="6"
+                        cy="12"
+                        r="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <circle
+                        cx="18"
+                        cy="19"
+                        r="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M8 11L16 6M8 13L16 18"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <svg
+                    class="close-icon"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M6 6L18 18M18 6L6 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <span class="share-label">
+                    Share
+                </span>
+            </button>
+        </div>
+        <p class="email-status" id="email-status">
+            Opening email...
+        </p>
+        </div>
+    </div>
+    </section>
+
+    <header class="project-header">
+        <a href="https://translate.google.com/" class="google-translate-link" target="_blank"> 
+        <span>View Original Website</span>
+        </a>
+    </header>
+
+
+    <article class="description-container">
+        <section>
+            <h3>TRIGGERS</h3>
+              <h3 class="object">Swap Button</h3>
+                <ul>
+                    <li>Hover ON</li>
+                    <li>Hover OFF</li>
+                    <li>Click</li>
+                </ul>
+              <h3 class="object">Listen Button</h3>
+                <ul>
+                    <li>Hover ON</li>
+                    <li>Hover OFF</li>
+                    <li>Click ON</li>
+                    <li>Click OFF</li>
+                </ul>
+              <h3 class="object">Share Button</h3>
+                <ul>
+                    <li>Hover ON</li>
+                    <li>Hover OFF</li>
+                    <li>Click ON</li>
+                    <li>Click OFF</li>
+                </ul>
+              <h3 class="object">Email Button</h3>
+                <ul>
+                    <li>Hover ON</li>
+                    <li>Hover OFF</li>
+                    <li>Click</li>
+                </ul>
+        </section>
+
+        <section>
+            <h3>RULES</h3>
+              <h3 class="object">Swap Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Swap button</li>
+                  <li>The swap icon scales up slightly</li>
+                  <li>The "Swap languages" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The swap icon scales back to its default size</li>
+                  <li>The "Swap languages" label fades out and moves downward</li>
+                </ul>
+              <h4>Click</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The swap icon rotates 180 degrees</li>
+                  <li>The blue indicators underneath the active languages on both the left and right sides shrink toward the center until they disappear</li>
+                  <li>The current source and translated text on both sides slide to the right while fading out</li>
+                  <li>The system swaps the languages and translation content on both sides</li>
+                  <li>New blue indicators expand from the center underneath the newly active languages on both sides</li>
+                  <li>The newly active language labels on both sides transition from gray to blue</li>
+                  <li>The previously active language labels on both sides transition from blue to gray</li>
+                  <li>The swapped source and translated text on both sides slide in from the left while fading in</li>
+                </ul>
+
+              <h3 class="object">Listen Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Listen button</li>
+                  <li>The speaker icon scales up slightly</li>
+                  <li>The "Listen" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The speaker icon scales back to its default size</li>
+                  <li>The "Listen" label fades out and moves downward</li>
+                </ul>
+              <h4>Click ON</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The speaker icon fades out while three animated audio bars fade in</li>
+                  <li>The "Listen" label transitions to "Stop"</li>
+                  <li>The translation audio begins playing</li>
+                  <li>The audio bars continuously move up and down until the audio ends</li>
+                  <li>Each word in the translation is highlighted in sequence from left to right</li>
+                  <li>When the audio ends, the audio bars fade out and the speaker icon fades back in</li>
+                </ul>
+              <h4>Click OFF</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The animated audio bars stop and fade out while the speaker icon fades back in</li>
+                  <li>The "Stop" label transitions back to "Listen"</li>
+                  <li>The translation audio stops playing</li>
+                  <li>The current word highlight fades out, and the remaining words are no longer highlighted</li>
+                  <li>The system resets the playback state</li>
+                </ul>
+
+              <h3 class="object">Share Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Share button</li>
+                  <li>The Share icon scales up slightly</li>
+                  <li>The "Share" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The Share icon scales back to its default size</li>
+                  <li>The "Share" label fades out and moves downward</li>
+                </ul>
+              <h4>Click ON</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed</li>
+                  <li>The Share icon rotates and fades out while the Close icon rotates and fades in</li>
+                  <li>The circular background fades to black and the Close icon transitions to white</li>
+                  <li>The "Share" label fades out</li>
+                  <li>The Email and X buttons scale up and fan out from the Share button</li>
+                  <li>The system switches from the default state to the expanded state</li>
+                </ul>
+              <h4>Click OFF</h4>
+                <ul>
+                  <li>The black circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The Close icon rotates and fades out while the Share icon rotates and fades back in</li>
+                  <li>The Email and X buttons scale down and move back toward the Share button while fading out</li>
+                  <li>The "Share" label fades back in and moves upward while the cursor remains over the button</li>
+                  <li>The system switches from the expanded state back to the default state</li>
+                </ul>
+
+              <h3 class="object">Email Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>The circular background fades from white to light gray</li>
+                  <li>The Email icon scales up slightly</li>
+                  <li>The "Email" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The circular background fades from light gray back to white</li>
+                  <li>The Email icon scales back to its default size</li>
+                  <li>The "Email" label fades out and moves downward</li>
+                </ul>
+              <h4>Click</h4>
+                <ul>
+                  <li>The Email button background fades to a darker gray while the button is pressed</li>
+                  <li>The Email and X buttons scale down and move back toward the Share button while fading out</li>
+                  <li>The Close icon rotates and fades out while the Share icon rotates and fades back in</li>
+                  <li>The "Opening email..." label fades in and moves upward above the Share button</li>
+                  <li>The Share button remains black while the email application is being prepared</li>
+                  <li>The Share icon continuously scales up and down while the email application is being prepared</li>
+                  <li>The "Opening email..." label fades out and moves down while the black circular background fades out, returning the button to its default state</li>
+                  <li>The system launches the user's default email application</li>
+                </ul>
+        </section>
+
+        <section>
+            <h3>FEEDBACK</h3>
+              <h3 class="object">Swap Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Swap button</li>
+                  <li>The swap icon scales up slightly</li>
+                  <li>The "Swap languages" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The swap icon scales back to its default size</li>
+                  <li>The "Swap languages" label fades out and moves downward</li>
+                </ul>
+              <h4>Click</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The swap icon rotates 180 degrees</li>
+                  <li>The blue indicators underneath the active languages on both the left and right sides shrink toward the center until they disappear</li>
+                  <li>The current source and translated text on both sides slide to the right while fading out</li>
+                  <li>New blue indicators expand from the center underneath the newly active languages on both sides</li>
+                  <li>The newly active language labels on both sides transition from gray to blue</li>
+                  <li>The previously active language labels on both sides transition from blue to gray</li>
+                  <li>The swapped source and translated text on both sides slide in from the left while fading in</li>
+                </ul>
+
+              <h3 class="object">Listen Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Listen button</li>
+                  <li>The speaker icon scales up slightly</li>
+                  <li>The "Listen" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The speaker icon scales back to its default size</li>
+                  <li>The "Listen" label fades out and moves downward</li>
+                </ul>
+              <h4>Click ON</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The speaker icon fades out while three animated audio bars fade in</li>
+                  <li>The "Listen" label transitions to "Stop"</li>
+                  <li>The translation audio begins playing</li>
+                  <li>The audio bars continuously move up and down until the audio ends</li>
+                  <li>Each word in the translation is highlighted in sequence from left to right</li>
+                  <li>When the audio ends, the audio bars fade out and the speaker icon fades back in</li>
+                </ul>
+              <h4>Click OFF</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The animated audio bars stop and fade out while the speaker icon fades back in</li>
+                  <li>The "Stop" label transitions back to "Listen"</li>
+                  <li>The translation audio stops playing</li>
+                  <li>The current word highlight fades out, and the remaining words are no longer highlighted</li>
+                </ul>
+
+
+              <h3 class="object">Share Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>A light gray circular background fades in behind the Share button</li>
+                  <li>The Share icon scales up slightly</li>
+                  <li>The "Share" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The light gray circular background fades out</li>
+                  <li>The Share icon scales back to its default size</li>
+                  <li>The "Share" label fades out and moves downward</li>
+                </ul>
+              <h4>Click ON</h4>
+                <ul>
+                  <li>The circular background fades to a darker gray while the button is pressed</li>
+                  <li>The Share icon rotates and fades out while the Close icon rotates and fades in</li>
+                  <li>The circular background fades to black and the Close icon transitions to white</li>
+                  <li>The "Share" label fades out</li>
+                  <li>The Email and X buttons scale up and fan out from the Share button</li>
+                </ul>
+              <h4>Click OFF</h4>
+                <ul>
+                  <li>The black circular background fades to a darker gray while the button is pressed and fades back to light gray when released</li>
+                  <li>The Close icon rotates and fades out while the Share icon rotates and fades back in</li>
+                  <li>The Email and X buttons scale down and move back toward the Share button while fading out</li>
+                  <li>The "Share" label fades back in and moves upward while the cursor remains over the button</li>
+                </ul>
+
+              <h3 class="object">Email Button</h3>
+              <h4>Hover ON</h4>
+                <ul>
+                  <li>Cursor changes to finger</li>
+                  <li>The circular background fades from white to light gray</li>
+                  <li>The Email icon scales up slightly</li>
+                  <li>The "Email" label fades in and moves upward</li>
+                </ul>
+              <h4>Hover OFF</h4>
+                <ul>
+                  <li>Cursor changes back to default</li>
+                  <li>The circular background fades from light gray back to white</li>
+                  <li>The Email icon scales back to its default size</li>
+                  <li>The "Email" label fades out and moves downward</li>
+                </ul>
+              <h4>Click</h4>
+                <ul>
+                  <li>The Email button background fades to a darker gray while the button is pressed</li>
+                  <li>The Email and X buttons scale down and move back toward the Share button while fading out</li>
+                  <li>The Close icon rotates and fades out while the Share icon rotates and fades back in</li>
+                  <li>The "Opening email..." label fades in and moves upward above the Share button</li>
+                  <li>The Share button remains black while the email application is being prepared</li>
+                  <li>The Share icon continuously scales up and down while the email application is being prepared</li>
+                  <li>The "Opening email..." label fades out and moves down while the black circular background fades out, returning the button to its default state</li>
+                </ul>
+        </section>
+
+        <section>
+            <h3>LOOPS</h3>
+            <h3 class="object">Swap Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+
+            <h3 class="object">Listen Button</h3>
+                <ul>
+                    <li>The three audio bars continuously repeat a height-changing animation during audio playback</li>
+                </ul>
+            
+            <h3 class="object">Share Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+
+            <h3 class="object">Email Button</h3>
+                <ul>
+                    <li>The Share icon repeatedly scales up and down while the email application is being prepared</li>
+                </ul>
+            <h3>MODES</h3>
+            <h3 class="object">Swap Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+
+            <h3 class="object">Listen Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+
+            <h3 class="object">Share Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+
+            <h3 class="object">Email Button</h3>
+                <ul>
+                    <li>None</li>
+                </ul>
+        </section>
+    </article>
+    <script src="finalbuild.js"></script>
+</body>
+</html>
